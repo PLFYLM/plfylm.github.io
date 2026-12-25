@@ -20,6 +20,22 @@
     });
   });
 
+  /* ---------- 图片加载失败降级 ---------- */
+  document.querySelectorAll('.prose img').forEach(function (img) {
+    var fail = function () {
+      if (img.dataset.failed) return;
+      img.dataset.failed = '1';
+      img.classList.add('is-broken');
+      var alt = img.getAttribute('alt') || '图片';
+      var box = document.createElement('span');
+      box.className = 'img-missing';
+      box.textContent = '图片未能加载：' + alt;
+      img.replaceWith(box);
+    };
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener('error', fail);
+  });
+
   /* ---------- 顶栏吸顶阴影 ---------- */
   var head = document.querySelector('.site-head');
   if (head) {

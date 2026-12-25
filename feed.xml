@@ -5,6 +5,13 @@
   <description>一个关于写作、技术与日常的个人博客。</description>
   <language>zh-CN</language>
     <item>
+      <title>Python 函数进阶</title>
+      <link>https://your-domain.com/posts/python-function-advanced.html</link>
+      <guid>https://your-domain.com/posts/python-function-advanced.html</guid>
+      <pubDate>Sun, 27 Dec 2026 01:00:00 GMT</pubDate>
+      <description>函数的多返回值、四种传参方式，以及不定长参数的实际用法整理。</description>
+    </item>
+    <item>
       <title>从一张空白页开始</title>
       <link>https://your-domain.com/posts/hello.html</link>
       <guid>https://your-domain.com/posts/hello.html</guid>
