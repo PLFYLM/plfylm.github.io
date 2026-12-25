@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把博客做成纯静态的六个理由 — 晚风笔记</title>
+<meta name="description" content="不是所有网站都需要框架。当内容只是文字的时候，静态站几乎是唯一正确的答案。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把博客做成纯静态的六个理由 — 晚风笔记">
+<meta property="og:description" content="不是所有网站都需要框架。当内容只是文字的时候，静态站几乎是唯一正确的答案。">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="晚风笔记" href="../feed.xml">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>晚风笔记</a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html" aria-current="page">文章</a><a href="../about.html">关于</a>
+      <button class="theme-btn" data-theme-toggle aria-label="切换深浅色" title="切换深浅色"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap post-wrap">
+  <a class="back" href="../index.html">← 全部文章</a>
+  <article class="article">
+    <header class="post-head">
+      <h1 class="article-title">把博客做成纯静态的六个理由</h1>
+      <p class="article-meta"><time datetime="2026-12-20">2026 年 12 月 20 日</time><span class="dot" aria-hidden="true"></span><span>1 分钟阅读</span><span class="tag">技术</span><span class="tag">建站</span></p>
+    </header>
+    <div class="prose">
+<p>每次有人问「博客用什么搭」，答案总能分成两派：一派推荐各种现代框架，一派推荐静态生成器。我属于后者，理由不只是「简单」。</p>
+<h3>一、没有服务端，就没有停机</h3>
+<p>静态站的服务器只需要做一件事：把文件发出去。没有 Node 进程、没有数据库连接池、没有凌晨三点的内存泄漏告警。</p>
+<p>即使托管商挂了，你的文件还在 Git 里，十分钟就能换个地方重新上线。</p>
+<h3>二、速度是免费的</h3>
+<p>没有服务端渲染，没有首屏水合，没有左一个右一个的网络请求。浏览器拿到 HTML 就能画。</p>
+<pre class="code"><code>首字节时间：~30ms
+整页加载：  ~200ms</code></pre>
+<p>这两个数字，很多带后端的博客优化一周都达不到。</p>
+<h3>三、十年后还能打开</h3>
+<p>纯 HTML 的兼容性接近无限。你不会遇到「框架大版本升级，全部路由写法失效」这种事。</p>
+<h3>四、Markdown 是最好的写作格式</h3>
+<pre class="code"><code class="language-markdown">## 标题
+
+一段正文，**加粗**，*斜体*，`行内代码`。
+
+- 列表项
+- 另一个列表项</code></pre>
+<p>纯文本，可以用任何编辑器打开，可以用 Git 追踪每一次修改。</p>
+<h3>五、成本接近零</h3>
+<p>GitHub Pages、Cloudflare Pages、Netlify 的免费额度，对个人博客来说基本用不完。</p>
+<h3>六、你会更在意内容</h3>
+<p>这一点最重要。当工具不再需要维护，注意力就会回到写作本身。</p>
+<h3>什么时候不该用静态站</h3>
+<p>需要用户登录、实时评论、复杂搜索、后台管理的时候，静态站会变得别扭。这时候老老实实上框架，没必要跟自己较劲。</p>
+<hr>
+<p>工具是手段，不是目的。选那个让你<strong>明天还想打开编辑器</strong>的方案。</p>
+    </div>
+    <footer class="article-foot">
+      <p class="sign">— 写于 2026 年 12 月 20 日</p>
+    </footer>
+  </article>
+  <nav class="post-nav" aria-label="文章导航">
+    <a class="pn prev" href="hello.html"><span class="pn-label">上一篇</span><span class="pn-title">从一张空白页开始</span></a>
+    <a class="pn next" href="200-lines.html"><span class="pn-label">下一篇</span><span class="pn-title">一个下午，一杯咖啡，和 200 行 JavaScript</span></a>
+  </nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 晚风笔记 · 手写的，慢一点</p>
+    <p class="foot-links"><a href="../feed.xml">RSS</a><span class="sep">/</span><a href="../index.html">回到首页</a></p>
+  </div>
+</footer>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

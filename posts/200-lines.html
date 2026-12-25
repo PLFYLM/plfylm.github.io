@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个下午，一杯咖啡，和 200 行 JavaScript — 晚风笔记</title>
+<meta name="description" content="我写了个 200 行的静态博客生成器。它做不了什么大事，但它完全属于我。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一个下午，一杯咖啡，和 200 行 JavaScript — 晚风笔记">
+<meta property="og:description" content="我写了个 200 行的静态博客生成器。它做不了什么大事，但它完全属于我。">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="晚风笔记" href="../feed.xml">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>晚风笔记</a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html" aria-current="page">文章</a><a href="../about.html">关于</a>
+      <button class="theme-btn" data-theme-toggle aria-label="切换深浅色" title="切换深浅色"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap post-wrap">
+  <a class="back" href="../index.html">← 全部文章</a>
+  <article class="article">
+    <header class="post-head">
+      <h1 class="article-title">一个下午，一杯咖啡，和 200 行 JavaScript</h1>
+      <p class="article-meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span class="dot" aria-hidden="true"></span><span>1 分钟阅读</span><span class="tag">技术</span><span class="tag">随笔</span></p>
+    </header>
+    <div class="prose">
+<p>周末下午，我把之前那个臃肿的博客系统删了，从零写了一个生成器。</p>
+<h3>它做什么</h3>
+<p>读取 <code>src/posts/</code> 下的 Markdown 文件，解析 front matter，渲染成 HTML，输出到 <code>dist/</code>。就这些。</p>
+<p>核心逻辑不到 200 行：</p>
+<pre class="code"><code class="language-js">function loadPosts() {
+  return fs.readdirSync(dir)
+    .filter(f =&gt; f.endsWith('.md'))
+    .map(f =&gt; parseFront(fs.readFileSync(path.join(dir, f), 'utf8')))
+    .sort((a, b) =&gt; a.date &lt; b.date ? 1 : -1);
+}</code></pre>
+<h3>为什么不直接用现成的</h3>
+<p>现成的静态生成器都很好。但当你只需要 5% 的功能时，剩下的 95% 就是负担——配置项、插件、版本冲突、看不懂的报错。</p>
+<p>自己写的好处是：<strong>出问题时你知道该看哪一行。</strong></p>
+<h3>代价</h3>
+<p>自己写要维护。但这个文件只有 200 行，我一年读一次也能全看懂。</p>
+<blockquote><p>复杂度的成本，不在于写的时候，而在于三年后你还能不能改得动。</p></blockquote>
+<h3>一点感受</h3>
+<p>那天下午我改了三版排版，调了行高和字距，删了两段自己写得挺得意但和主题无关的代码。太阳落下去的时候，站点能跑起来了。</p>
+<p>那种感觉很好。不是因为做成了什么了不起的东西，而是因为<strong>每一行代码都是我想写的</strong>。</p>
+    </div>
+    <footer class="article-foot">
+      <p class="sign">— 写于 2026 年 12 月 15 日</p>
+    </footer>
+  </article>
+  <nav class="post-nav" aria-label="文章导航">
+    <a class="pn prev" href="static-site.html"><span class="pn-label">上一篇</span><span class="pn-title">把博客做成纯静态的六个理由</span></a>
+    <span></span>
+  </nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 晚风笔记 · 手写的，慢一点</p>
+    <p class="foot-links"><a href="../feed.xml">RSS</a><span class="sep">/</span><a href="../index.html">回到首页</a></p>
+  </div>
+</footer>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>
