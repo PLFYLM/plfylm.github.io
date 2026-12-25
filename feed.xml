@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>晚风笔记</title>
+  <link>https://your-domain.com</link>
+  <description>一个关于写作、技术与日常的个人博客。</description>
+  <language>zh-CN</language>
+    <item>
+      <title>从一张空白页开始</title>
+      <link>https://your-domain.com/posts/hello.html</link>
+      <guid>https://your-domain.com/posts/hello.html</guid>
+      <pubDate>Thu, 24 Dec 2026 01:00:00 GMT</pubDate>
+      <description>写博客最难的部分从来不是技术，而是承认「我写的东西可能没人看」，然后还是决定写下去。</description>
+    </item>
+    <item>
+      <title>把博客做成纯静态的六个理由</title>
+      <link>https://your-domain.com/posts/static-site.html</link>
+      <guid>https://your-domain.com/posts/static-site.html</guid>
+      <pubDate>Sun, 20 Dec 2026 01:00:00 GMT</pubDate>
+      <description>不是所有网站都需要框架。当内容只是文字的时候，静态站几乎是唯一正确的答案。</description>
+    </item>
+    <item>
+      <title>一个下午，一杯咖啡，和 200 行 JavaScript</title>
+      <link>https://your-domain.com/posts/200-lines.html</link>
+      <guid>https://your-domain.com/posts/200-lines.html</guid>
+      <pubDate>Tue, 15 Dec 2026 01:00:00 GMT</pubDate>
+      <description>我写了个 200 行的静态博客生成器。它做不了什么大事，但它完全属于我。</description>
+    </item>
+</channel></rss>
